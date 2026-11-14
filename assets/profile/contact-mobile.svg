@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="195" viewBox="0 0 480 195" role="img" aria-labelledby="title desc">
+<title id="title">Connect with Richard Pham</title>
+<desc id="desc">Original portfolio artwork for Richard Pham. Essential information and links are also available in the README.</desc>
+<defs></defs>
+<rect x="1" y="1" width="478" height="193" rx="24" fill="#080C14" stroke="#233149"/>
+<path d="M28 29L84 29" fill="none" stroke="#2563FF" stroke-width="4" />
+<text x="28" y="85" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#F3F6FF" letter-spacing="-1">Let&#x27;s build</text>
+<text x="28" y="136" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="400" fill="#67D8FF" font-style="italic">something thoughtful.</text>
+</svg>
