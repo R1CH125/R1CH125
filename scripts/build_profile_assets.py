@@ -425,12 +425,12 @@ def footer(w: int, h: int, size: int) -> str:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     files = {
-        "hero.svg": hero_desktop(),
-        "hero-mobile.svg": hero_mobile(),
+        "intro.svg": hero_desktop(),
+        "intro-mobile.svg": hero_mobile(),
         "checkinn.svg": featured_desktop(),
         "checkinn-mobile.svg": featured_mobile(),
-        "contact.svg": footer(960, 200, 44),
-        "contact-mobile.svg": footer(600, 220, 40),
+        "connect.svg": footer(960, 200, 44),
+        "connect-mobile.svg": footer(600, 220, 40),
     }
     for key in CARDS:
         files[f"card-{key}.svg"] = project_card(key)

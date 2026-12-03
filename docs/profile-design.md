@@ -8,10 +8,10 @@ light and dark themes.
 
 - `README.md` has the profile text and links.
 - `assets/profile/` holds the animated SVGs:
-  - `hero.svg` / `hero-mobile.svg`: name, rotating role lines and the orbit graphic
+  - `intro.svg` / `intro-mobile.svg`: name, rotating role lines and the orbit graphic
   - `checkinn.svg` / `checkinn-mobile.svg`: the featured CheckInn panel
   - `card-*.svg`: one card per project in the grid
-  - `contact.svg` / `contact-mobile.svg`: LinkedIn footer
+  - `connect.svg` / `connect-mobile.svg`: LinkedIn footer
 - `scripts/build_profile_assets.py` generates all of them.
 
 ## Regenerating

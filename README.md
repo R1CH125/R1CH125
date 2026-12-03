@@ -1,6 +1,6 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/profile/hero-mobile.svg">
-  <img src="assets/profile/hero.svg" width="100%" alt="Richard Pham. Tech lead and full-stack engineer, Software Engineering at San José State University.">
+  <source media="(max-width: 600px)" srcset="assets/profile/intro-mobile.svg">
+  <img src="assets/profile/intro.svg" width="100%" alt="Richard Pham. Tech lead and full-stack engineer, Software Engineering at San José State University.">
 </picture>
 
 <p align="center">
@@ -70,7 +70,7 @@ A webOS-style app that gives SJSU students a GPA calculator, course planner, bet
 
 <a href="https://www.linkedin.com/in/richard-pham-07a52130a">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/profile/contact-mobile.svg">
-    <img src="assets/profile/contact.svg" width="100%" alt="Let's build something. Connect with Richard Pham on LinkedIn.">
+    <source media="(max-width: 600px)" srcset="assets/profile/connect-mobile.svg">
+    <img src="assets/profile/connect.svg" width="100%" alt="Let's build something. Connect with Richard Pham on LinkedIn.">
   </picture>
 </a>
