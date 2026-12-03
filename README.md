@@ -6,7 +6,7 @@
 <p align="center">
   <a href="https://likehome-cyan.vercel.app"><img src="https://img.shields.io/badge/CheckInn-live%20demo-34d399?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0d1322" alt="CheckInn live demo"></a>
   <a href="https://www.linkedin.com/in/richard-pham-07a52130a"><img src="https://img.shields.io/badge/LinkedIn-connect-38bdf8?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0d1322" alt="LinkedIn"></a>
-  <img src="https://img.shields.io/badge/SJSU-Software%20Engineering-fbbf24?style=for-the-badge&labelColor=0d1322" alt="San José State University, Software Engineering">
+  <picture><img src="https://img.shields.io/badge/SJSU-Software%20Engineering-fbbf24?style=for-the-badge&labelColor=0d1322" alt="San José State University, Software Engineering"></picture>
 </p>
 
 Hey, I'm **Richard**, a Software Engineering student at **San José State University**. I like owning a project end to end, from the database and APIs all the way up to the thing people actually click on. Most recently I was **tech lead and full-stack developer for InnSight**, the team behind CheckInn.
@@ -65,7 +65,9 @@ A webOS-style app that gives SJSU students a GPA calculator, course planner, bet
 ## Toolbox
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,py,react,nextjs,nodejs,tailwind,supabase,postgres,flask,fastapi,docker,vercel,git,figma&perline=15&theme=dark" alt="TypeScript, JavaScript, Python, React, Next.js, Node.js, Tailwind, Supabase, PostgreSQL, Flask, FastAPI, Docker, Vercel, Git, Figma">
+  <picture>
+    <img src="https://skillicons.dev/icons?i=ts,js,py,react,nextjs,nodejs,tailwind,supabase,postgres,flask,fastapi,docker,vercel,git,figma&perline=15&theme=dark" alt="TypeScript, JavaScript, Python, React, Next.js, Node.js, Tailwind, Supabase, PostgreSQL, Flask, FastAPI, Docker, Vercel, Git, Figma">
+  </picture>
 </p>
 
 <a href="https://www.linkedin.com/in/richard-pham-07a52130a">
