@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="264" height="44" viewBox="0 0 264 44" role="img" aria-label="SJSU Software Engineering">
+  <title>SJSU Software Engineering</title>
+  <style>
+  .sans { font-family: -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+  @keyframes drift1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(60px,30px); } }
+  @keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-70px,-25px); } }
+  @keyframes drift3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,-40px); } }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  @keyframes ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(3.2); opacity: 0; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes spinr { to { transform: rotate(-360deg); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scan { 0% { transform: translateY(-40px); opacity: 0; } 10% { opacity: .5; } 90% { opacity: .5; } 100% { transform: translateY(var(--h, 400px)); opacity: 0; } }
+  .b1 { animation: drift1 14s ease-in-out infinite; }
+  .b2 { animation: drift2 18s ease-in-out infinite; }
+  .b3 { animation: drift3 16s ease-in-out infinite; }
+  .blink { animation: pulse 1.6s ease-in-out infinite; }
+  .ping { transform-box: fill-box; transform-origin: center; animation: ping 1.8s ease-out infinite; }
+  .rise { opacity: 0; animation: rise .8s ease-out forwards; }
+
+  @keyframes sheen { 0% { transform: translateX(-120px); } 60%, 100% { transform: translateX(var(--w)); } }
+  .sheen { animation: sheen 3.2s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }
+</style>
+  <defs><clipPath id="pill"><rect width="264" height="44" rx="22"/></clipPath>
+    <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <g clip-path="url(#pill)">
+    <rect width="264" height="44" fill="#0d1322"/>
+    <rect width="264" height="44" fill="#fbbf24" fill-opacity=".1"/>
+    <rect class="sheen" style="--w:304px; animation-delay:1.6s" x="0" y="0" width="80" height="44" fill="url(#sh)" transform="skewX(-20)"/>
+  </g>
+  <rect x=".75" y=".75" width="262.5" height="42.5" rx="21" fill="none" stroke="#fbbf24" stroke-opacity=".55" stroke-width="1.5"/>
+  <path d="M14 19 L24 14 L34 19 L24 24 Z" fill="#fbbf24"/><path d="M18 21 v5 c0 2 12 2 12 0 v-5" fill="none" stroke="#fbbf24" stroke-width="2"/>
+  <text x="44" y="28" class="sans" font-size="15" font-weight="600" fill="#e8eefc">SJSU Software Engineering</text>
+</svg>

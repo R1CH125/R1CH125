@@ -422,6 +422,39 @@ def footer(w: int, h: int, size: int) -> str:
     return svg(w, h, "Let's build something. Connect with Richard Pham on LinkedIn.", body, FOOTER_STYLE)
 
 
+# ---------------------------------------------------------------- buttons
+
+BTN_STYLE = """
+  @keyframes sheen { 0% { transform: translateX(-120px); } 60%, 100% { transform: translateX(var(--w)); } }
+  .sheen { animation: sheen 3.2s ease-in-out infinite; }
+"""
+
+
+def button(label: str, color: str, icon: str, w: int, delay: float = 0) -> str:
+    h = 44
+    icons = {
+        "live": f'<circle cx="24" cy="22" r="5" fill="{color}"/><circle class="ping" cx="24" cy="22" r="5" fill="{color}"/>',
+        "in": f'<rect x="15" y="13" width="18" height="18" rx="4" fill="{color}"/><text x="24" y="27" text-anchor="middle" class="sans" font-size="12" font-weight="800" fill="{BG}">in</text>',
+        "cap": f'<path d="M14 19 L24 14 L34 19 L24 24 Z" fill="{color}"/><path d="M18 21 v5 c0 2 12 2 12 0 v-5" fill="none" stroke="{color}" stroke-width="2"/>',
+    }
+    body = f"""<defs><clipPath id="pill"><rect width="{w}" height="{h}" rx="{h // 2}"/></clipPath>
+    <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <g clip-path="url(#pill)">
+    <rect width="{w}" height="{h}" fill="{PANEL}"/>
+    <rect width="{w}" height="{h}" fill="{color}" fill-opacity=".1"/>
+    <rect class="sheen" style="--w:{w + 40}px; animation-delay:{delay}s" x="0" y="0" width="80" height="{h}" fill="url(#sh)" transform="skewX(-20)"/>
+  </g>
+  <rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="{h // 2 - 1}" fill="none" stroke="{color}" stroke-opacity=".55" stroke-width="1.5"/>
+  {icons[icon]}
+  <text x="44" y="28" class="sans" font-size="15" font-weight="600" fill="{TEXT}">{label}</text>"""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{t(label)}">
+  <title>{t(label)}</title>
+  {base_style(BTN_STYLE)}
+  {body}
+</svg>
+"""
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     files = {
@@ -432,6 +465,9 @@ def main() -> None:
         "connect.svg": footer(960, 200, 44),
         "connect-mobile.svg": footer(600, 220, 40),
     }
+    files["btn-live.svg"] = button("CheckInn live demo", GREEN, "live", 212, 0)
+    files["btn-linkedin.svg"] = button("LinkedIn", CYAN, "in", 134, .8)
+    files["btn-sjsu.svg"] = button("SJSU Software Engineering", AMBER, "cap", 264, 1.6)
     for key in CARDS:
         files[f"card-{key}-v2.svg"] = project_card(key)
     for name, content in files.items():

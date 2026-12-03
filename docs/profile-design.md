@@ -25,5 +25,5 @@ script and rerun it. The SVGs have no scripts, external fonts or remote images.
 Animation uses CSS keyframes and SMIL, which GitHub plays inside `<img>`. Each file
 turns its animation off for visitors who have reduced motion enabled.
 
-The badges (shields.io) and the toolbox row (skillicons.dev) are the only images
-loaded from outside the repo.
+The toolbox row (skillicons.dev) is the only image
+loaded from outside the repo. The buttons under the header are `btn-*.svg`.
