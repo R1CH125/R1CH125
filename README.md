@@ -9,7 +9,7 @@
   <picture><img src="assets/profile/btn-sjsu.svg" height="44" alt="San José State University, Software Engineering"></picture>
 </p>
 
-Hey, I'm **Richard**, a Software Engineering student at **San José State University**. I like owning a project end to end, from the database and APIs all the way up to the thing people actually click on. Most recently I was **tech lead and full-stack developer for InnSight**, the team behind CheckInn.
+Hey, I'm **Richard**, a Software Engineering student at **San José State University**. I like owning a project end to end, from the database and APIs all the way up to the thing people actually click on. Right now I'm the **project manager for 4pointO** at SJSU's Applied Software Engineering Club (ASE), leading a 7-developer team, and most recently I was **tech lead and full-stack developer for InnSight**, the team behind CheckInn.
 
 ## Featured: CheckInn by InnSight
 
