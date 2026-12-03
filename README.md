@@ -20,7 +20,7 @@ Hey, I'm **Richard**, a Software Engineering student at **San José State Univer
   </picture>
 </a>
 
-CheckInn is a hotel search and booking web app that our team of SJSU students took from idea to a live site. I led the team and worked across the whole stack.
+CheckInn is a hotel search and booking web app that our team of SJSU students took from idea to a live site. I led the development team and worked across the whole stack.
 
 - **Live search:** real hotel rates by destination, dates and guests through LiteAPI, with an interactive Leaflet + CARTO map
 - **Real booking flow:** Supabase auth, Postgres reservations with overlap protection, and Stripe Checkout confirmed by verified webhooks
