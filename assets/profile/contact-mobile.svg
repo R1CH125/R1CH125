@@ -1,9 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="195" viewBox="0 0 480 195" role="img" aria-labelledby="title desc">
-<title id="title">Connect with Richard Pham</title>
-<desc id="desc">Original portfolio artwork for Richard Pham. Essential information and links are also available in the README.</desc>
-<defs></defs>
-<rect x="1" y="1" width="478" height="193" rx="24" fill="#080C14" stroke="#233149"/>
-<path d="M28 29L84 29" fill="none" stroke="#2563FF" stroke-width="4" />
-<text x="28" y="85" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#F3F6FF" letter-spacing="-1">Let&#x27;s build</text>
-<text x="28" y="136" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="400" fill="#67D8FF" font-style="italic">something thoughtful.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="220" viewBox="0 0 600 220" role="img" aria-label="Let's build something. Connect with Richard Pham on LinkedIn.">
+  <title>Let's build something. Connect with Richard Pham on LinkedIn.</title>
+  <defs>
+  <linearGradient id="brand" x1="0" y1="0" x2="300" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
+    <stop offset="0" stop-color="#38bdf8"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#fbbf24"/>
+    <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="600 0" dur="8s" repeatCount="indefinite"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#38bdf8" stop-opacity=".7"/><stop offset=".5" stop-color="#a78bfa" stop-opacity=".25"/><stop offset="1" stop-color="#fbbf24" stop-opacity=".6"/>
+  </linearGradient>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="55"/></filter>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#e8eefc" stroke-opacity=".05"/></pattern>
+  <clipPath id="frame"><rect width="600" height="220" rx="22"/></clipPath>
+  </defs>
+  <style>
+  .sans { font-family: -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
+  @keyframes drift1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(60px,30px); } }
+  @keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-70px,-25px); } }
+  @keyframes drift3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,-40px); } }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+  @keyframes ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(3.2); opacity: 0; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes spinr { to { transform: rotate(-360deg); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes scan { 0% { transform: translateY(-40px); opacity: 0; } 10% { opacity: .5; } 90% { opacity: .5; } 100% { transform: translateY(var(--h, 400px)); opacity: 0; } }
+  .b1 { animation: drift1 14s ease-in-out infinite; }
+  .b2 { animation: drift2 18s ease-in-out infinite; }
+  .b3 { animation: drift3 16s ease-in-out infinite; }
+  .blink { animation: pulse 1.6s ease-in-out infinite; }
+  .ping { transform-box: fill-box; transform-origin: center; animation: ping 1.8s ease-out infinite; }
+  .rise { opacity: 0; animation: rise .8s ease-out forwards; }
+
+  @keyframes slide { 0%,100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+  .arrow { animation: slide 1.4s ease-in-out infinite; }
+  @keyframes underline { 0% { stroke-dashoffset: 420; } 60%, 100% { stroke-dashoffset: 0; } }
+  .ul { stroke-dasharray: 420; animation: underline 3.5s ease-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; opacity: 1 !important; } }
+</style>
+  <g clip-path="url(#frame)">
+    <rect width="600" height="220" fill="#070b14"/>
+    <circle class="b1" cx="120" cy="220" r="140" fill="#38bdf8" opacity=".35" filter="url(#blur)"/><circle class="b2" cx="480" cy="0" r="140" fill="#fbbf24" opacity=".35" filter="url(#blur)"/>
+    <rect width="600" height="220" fill="url(#grid)"/>
+    <rect class="scanline" x="0" y="0" width="600" height="2" fill="#38bdf8" opacity="0" style="--h:260px; animation: scan 7s linear infinite;"/>
+  </g>
+  <rect x=".75" y=".75" width="598.5" height="218.5" rx="21.5" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+  <text x="300" y="106" text-anchor="middle" class="sans" font-size="40" font-weight="800" letter-spacing="-.8" fill="url(#brand)">Let's build something.</text>
+  <path class="ul" d="M100 122 q200 14 400 0" fill="none" stroke="url(#brand)" stroke-width="3" stroke-linecap="round"/>
+  <g class="arrow"><text x="300" y="158" text-anchor="middle" class="sans" font-size="17" font-weight="600" fill="#e8eefc">Connect on LinkedIn  →</text></g>
 </svg>

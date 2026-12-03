@@ -1,79 +1,76 @@
 <picture>
   <source media="(max-width: 600px)" srcset="assets/profile/hero-mobile.svg">
-  <img src="assets/profile/hero.svg" width="960" alt="Richard Pham — backend systems, AI workflows, and secure architecture. Original electric-blue signal sculpture on midnight black.">
+  <img src="assets/profile/hero.svg" width="100%" alt="Richard Pham. Tech lead and full-stack engineer, Software Engineering at San José State University.">
 </picture>
 
-I'm **Richard Pham**, a **Software Engineering student at San José State University**. I build backend data pipelines and contribute system architecture for AI applications and secure communication platforms.
+<p align="center">
+  <a href="https://likehome-cyan.vercel.app"><img src="https://img.shields.io/badge/CheckInn-live%20demo-34d399?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0d1322" alt="CheckInn live demo"></a>
+  <a href="https://www.linkedin.com/in/richard-pham-07a52130a"><img src="https://img.shields.io/badge/LinkedIn-connect-38bdf8?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0d1322" alt="LinkedIn"></a>
+  <img src="https://img.shields.io/badge/SJSU-Software%20Engineering-fbbf24?style=for-the-badge&labelColor=0d1322" alt="San José State University, Software Engineering">
+</p>
 
-**Explore:** [Crisis signals](#global-crisis-signal-agent) · [Secure messaging](#threadsafe) · [Emergency triage](#rapidrelief)<br>
-**Connect:** [LinkedIn](https://www.linkedin.com/in/richard-pham-07a52130a) · [GitHub](https://github.com/R1CH125)
+Hey, I'm **Richard**, a Software Engineering student at **San José State University**. I like owning a project end to end, from the database and APIs all the way up to the thing people actually click on. Most recently I was **tech lead and full-stack developer for InnSight**, the team behind CheckInn.
 
-## Selected work
+## ⚡ Featured: CheckInn by InnSight
 
-### Global Crisis Signal Agent
-
-<a href="https://github.com/R1CH125/GlobalCrisisSignalAgent">
+<a href="https://likehome-cyan.vercel.app">
   <picture>
-    <source media="(max-width: 600px)" srcset="assets/profile/crisis-mobile.svg">
-    <img src="assets/profile/crisis.svg" width="960" alt="Global Crisis Signal Agent: a real project dashboard screenshot showing the prototype in demo mode. Displayed report and alert counts are sample data, not impact metrics.">
+    <source media="(max-width: 600px)" srcset="assets/profile/checkinn-mobile.svg">
+    <img src="assets/profile/checkinn.svg" width="100%" alt="CheckInn by team InnSight: a live hotel search and booking app. Built with Next.js, Supabase, Stripe and LiteAPI.">
   </picture>
 </a>
 
-A team-built humanitarian early-warning prototype that combines social, news, and environmental signals into crisis scores and dashboard alerts.
+CheckInn is a hotel search and booking web app that our team of SJSU students took from idea to a live site. I led the team and worked across the whole stack.
 
-**My contribution:** Co-developed backend ingestion and processing workflows, connected APIs and dashboard outputs, and supported anomaly detection, AI reasoning, and scoring during the NVIDIA Hackathon at SJSU.
+- **Live search:** real hotel rates by destination, dates and guests through LiteAPI, with an interactive Leaflet + CARTO map
+- **Real booking flow:** Supabase auth, Postgres reservations with overlap protection, and Stripe Checkout confirmed by verified webhooks
+- **Manage your trip:** date and room changes, cancellations with partial refunds, and a rewards program with points toward free stays
+- **Built to hold up:** SQL integration tests on real migrations, mutation testing and CI on every push
 
-**Stack:** Python · Flask · REST APIs · signal processing · configurable Nemotron inference with a local fallback.
+**Stack:** Next.js · React · TypeScript · Supabase · PostgreSQL · Stripe · LiteAPI · Leaflet · Vercel
 
-[Explore source →](https://github.com/R1CH125/GlobalCrisisSignalAgent) · [System architecture](https://github.com/R1CH125/GlobalCrisisSignalAgent/blob/main/docs/system-architecture.md) · [Demo instructions](https://github.com/R1CH125/GlobalCrisisSignalAgent#demo-commands)
+**[Try the live demo →](https://likehome-cyan.vercel.app)** (the source repo is private, happy to walk through it)
 
-### ThreadSafe
+## 🧩 More things I've built
 
-<a href="https://github.com/R1CH125/threadsafe-architecture-portfolio">
-  <picture>
-    <source media="(max-width: 600px)" srcset="assets/profile/threadsafe-mobile.svg">
-    <img src="assets/profile/threadsafe.svg" width="960" alt="ThreadSafe architecture study: three abstract service layers represent authentication, message routing, and key management. An architectural illustration, not a product screenshot.">
-  </picture>
-</a>
+<p align="center">
+  <a href="https://github.com/R1CH125/GlobalCrisisSignalAgent"><img src="assets/profile/card-crisis.svg" width="49%" alt="Global Crisis Signal Agent: humanitarian early-warning prototype."></a>
+  <a href="https://github.com/R1CH125/threadsafe-architecture-portfolio"><img src="assets/profile/card-threadsafe.svg" width="49%" alt="ThreadSafe: end-to-end encrypted messaging architecture."></a>
+  <a href="https://github.com/R1CH125/rapidrelief-architecture-portfolio"><img src="assets/profile/card-rapidrelief.svg" width="49%" alt="RapidRelief: emergency message triage."></a>
+  <a href="https://github.com/Applied-Software-Engineering-Club/4pointO"><img src="assets/profile/card-4pointo.svg" width="49%" alt="4pointO: a webOS for SJSU students."></a>
+</p>
 
-A collaborative end-to-end encrypted messaging project; this portfolio documents my architecture and infrastructure design contributions.
+<details>
+<summary><b>What I did on each one</b></summary>
+<br>
 
-**My contribution:** Designed the three-server architecture, defined frontend/backend API interactions, and planned message routing, key management, and authentication workflows.
+**[Global Crisis Signal Agent](https://github.com/R1CH125/GlobalCrisisSignalAgent)** · built at the NVIDIA Hackathon at SJSU<br>
+A humanitarian early-warning prototype that pulls social, news and environmental signals into crisis scores and dashboard alerts. I co-developed the backend ingestion and processing, connected the APIs to the dashboard, and helped with anomaly detection and scoring.<br>
+<sub>Python · Flask · REST APIs · Nemotron inference with a local fallback</sub>
 
-**Design context:** Python · Flask · Docker · REST APIs · ECC and AES-256 planning.
+**[ThreadSafe](https://github.com/R1CH125/threadsafe-architecture-portfolio)** · end-to-end encrypted messaging<br>
+I designed the three-server architecture, defined how the frontend and backend talk to each other, and planned message routing, key management and authentication. [Team source](https://github.com/joshtnguyen/ThreadSafe)<br>
+<sub>Python · Flask · Docker · ECC and AES-256 planning</sub>
 
-[Read my architecture work →](https://github.com/R1CH125/threadsafe-architecture-portfolio) · [Authentication diagram](https://github.com/R1CH125/threadsafe-architecture-portfolio/blob/main/Dataflow-Diagram.png) · [Team source](https://github.com/joshtnguyen/ThreadSafe)
+**[RapidRelief](https://github.com/R1CH125/rapidrelief-architecture-portfolio)** · emergency message triage<br>
+Classifies incoming messages by urgency so dispatchers see the most important ones first. I designed the message processing and AI classification data flow and planned the frontend/backend integration. [Team source](https://github.com/ayyc808/PriorityMsgAI)<br>
+<sub>Python · FastAPI · React · RoBERTa · scikit-learn</sub>
 
-### RapidRelief
+**[4pointO](https://github.com/Applied-Software-Engineering-Club/4pointO)** · SJSU Applied Software Engineering club<br>
+A webOS-style app that gives SJSU students a GPA calculator, course planner, better professor reviews and a syllabus tracker in one place. I review and merge feature PRs and planned the GPA calculator sprint.<br>
+<sub>Next.js · React · Supabase · Tailwind · Vitest</sub>
 
-<a href="https://github.com/R1CH125/rapidrelief-architecture-portfolio">
-  <picture>
-    <source media="(max-width: 600px)" srcset="assets/profile/rapidrelief-mobile.svg">
-    <img src="assets/profile/rapidrelief.svg" width="960" alt="RapidRelief architecture study: incoming message streams converge through classification into a ranked queue. An illustration of the documented workflow, not a live dashboard.">
-  </picture>
-</a>
+</details>
 
-A team-built emergency message triage project that classifies urgency and category to help dispatchers review prioritized notifications.
+## 🛠️ Toolbox
 
-**My contribution:** Designed message-processing and AI classification data flows, planned frontend/backend communication, and supported integration planning.
-
-**Team stack:** Python · FastAPI · React · RoBERTa · scikit-learn.
-
-[Read my system design →](https://github.com/R1CH125/rapidrelief-architecture-portfolio) · [Data flow](https://github.com/R1CH125/rapidrelief-architecture-portfolio/blob/main/docs/data-flow.md) · [Team source](https://github.com/ayyc808/PriorityMsgAI)
-
-## Technical focus
-
-**Backend & data** — Python, Flask, REST APIs, multi-source ingestion, normalization, and scoring pipelines.
-
-**System architecture** — Service boundaries, API contracts, message routing, and frontend/backend integration planning.
-
-**AI & security** — AI inference workflows, classification data flow, authentication, and encryption architecture.
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=ts,js,py,react,nextjs,nodejs,tailwind,supabase,postgres,flask,fastapi,docker,vercel,git,figma&perline=15&theme=dark" alt="TypeScript, JavaScript, Python, React, Next.js, Node.js, Tailwind, Supabase, PostgreSQL, Flask, FastAPI, Docker, Vercel, Git, Figma">
+</p>
 
 <a href="https://www.linkedin.com/in/richard-pham-07a52130a">
   <picture>
     <source media="(max-width: 600px)" srcset="assets/profile/contact-mobile.svg">
-    <img src="assets/profile/contact.svg" width="960" alt="Let's build something thoughtful. Connect with Richard Pham on LinkedIn.">
+    <img src="assets/profile/contact.svg" width="100%" alt="Let's build something. Connect with Richard Pham on LinkedIn.">
   </picture>
 </a>
-
-For software engineering opportunities and project conversations, [connect with me on LinkedIn →](https://www.linkedin.com/in/richard-pham-07a52130a).
