@@ -1,6 +1,6 @@
 <picture>
   <source media="(max-width: 600px)" srcset="assets/profile/intro-mobile.svg">
-  <img src="assets/profile/intro.svg" width="100%" alt="Richard Pham. Tech lead and full-stack engineer, Software Engineering at San José State University.">
+  <img src="assets/profile/intro.svg" width="100%" alt="Richard Pham. Project Manager and full-stack engineer, Software Engineering at San José State University.">
 </picture>
 
 <p align="center">
