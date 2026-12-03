@@ -8,7 +8,7 @@ light and dark themes.
 
 - `README.md` has the profile text and links.
 - `assets/profile/` holds the animated SVGs:
-  - `intro.svg` / `intro-mobile.svg`: name, rotating role lines and the orbit graphic
+  - `intro-v2.svg` / `intro-mobile-v2.svg`: name, rotating role lines and the orbit graphic
   - `checkinn.svg` / `checkinn-mobile.svg`: the featured CheckInn panel
   - `card-*.svg`: one card per project in the grid
   - `connect.svg` / `connect-mobile.svg`: LinkedIn footer

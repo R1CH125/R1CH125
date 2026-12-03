@@ -100,7 +100,7 @@ def svg(w: int, h: int, label: str, body: str, extra_style: str = "") -> str:
 # ---------------------------------------------------------------- hero
 
 ROLES = [
-    ("Tech Lead &amp; Full-Stack Engineer", CYAN),
+    ("Project Manager &amp; Full-Stack Engineer", CYAN),
     ("Shipping CheckInn: live hotel booking", AMBER),
     ("Backend · Systems · AI workflows", VIOLET),
 ]
@@ -165,7 +165,7 @@ def typed(x: int, y: int, text: str, size: int, chars: int, anchor_mid: bool = F
 def hero_desktop() -> str:
     w, h = 960, 380
     chips, cx = [], 48
-    for i, (label, col) in enumerate([("Software Engineering @ SJSU", CYAN), ("Tech Lead · InnSight", AMBER), ("Full-Stack · Backend · AI", VIOLET)]):
+    for i, (label, col) in enumerate([("Software Engineering @ SJSU", CYAN), ("Project Manager · 4pointO", AMBER), ("Full-Stack · Backend · AI", VIOLET)]):
         s, cw = chip(cx, 262, label, col, 14, 0.3 + i * 0.15)
         chips.append(s)
         cx += cw + 10
@@ -179,7 +179,7 @@ def hero_desktop() -> str:
     <text x="72" y="338" class="mono" font-size="14" fill="{MUTED}">now: CheckInn is live at <tspan fill="{TEXT}">likehome-cyan.vercel.app</tspan></text>
   </g>
   {orbit(770, 190)}"""
-    return svg(w, h, "Richard Pham. Tech lead and full-stack engineer, Software Engineering at San José State University.", body, ROLE_STYLE)
+    return svg(w, h, "Richard Pham. Project manager and full-stack engineer, Software Engineering at San José State University.", body, ROLE_STYLE)
 
 
 def hero_mobile() -> str:
@@ -190,12 +190,12 @@ def hero_mobile() -> str:
   <text x="300" y="420" text-anchor="middle" class="sans" font-size="58" font-weight="800" letter-spacing="-1.2" fill="url(#brand)">Richard Pham</text>
   {roles(300, 468, 25, 'middle')}
   {chip(154, 500, "Software Engineering @ SJSU", CYAN, 17, .3)[0]}
-  {chip(188, 548, "Tech Lead · InnSight", AMBER, 17, .45)[0]}
+  {chip(170, 548, "Project Manager · 4pointO", AMBER, 17, .45)[0]}
   <g class="rise" style="animation-delay:.9s">
     <circle cx="226" cy="612" r="5" fill="{GREEN}"/><circle class="ping" cx="226" cy="612" r="5" fill="{GREEN}"/>
     <text x="242" y="617" class="mono" font-size="15" fill="{MUTED}">CheckInn is <tspan fill="{TEXT}">live</tspan></text>
   </g>"""
-    return svg(w, h, "Richard Pham. Tech lead and full-stack engineer, Software Engineering at San José State University.", body, ROLE_STYLE)
+    return svg(w, h, "Richard Pham. Project manager and full-stack engineer, Software Engineering at San José State University.", body, ROLE_STYLE)
 
 
 # ---------------------------------------------------------------- featured CheckInn
@@ -458,8 +458,8 @@ def button(label: str, color: str, icon: str, w: int, delay: float = 0) -> str:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     files = {
-        "intro.svg": hero_desktop(),
-        "intro-mobile.svg": hero_mobile(),
+        "intro-v2.svg": hero_desktop(),
+        "intro-mobile-v2.svg": hero_mobile(),
         "checkinn.svg": featured_desktop(),
         "checkinn-mobile.svg": featured_mobile(),
         "connect.svg": footer(960, 200, 44),
