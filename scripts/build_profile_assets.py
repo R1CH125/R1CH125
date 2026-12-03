@@ -375,7 +375,7 @@ def webos(cx: int, cy: int) -> str:
         f'<g class="win" style="animation-delay:{d}s"><rect x="{x}" y="{y}" width="74" height="54" rx="7" fill="{PANEL}" stroke="{c}"/>'
         f'<rect x="{x}" y="{y}" width="74" height="12" rx="6" fill="{c}" fill-opacity=".5"/>'
         f'<text x="{x + 37}" y="{y + 40}" text-anchor="middle" class="sans" font-size="15" font-weight="800" fill="{c}">{lbl}</text></g>'
-        for x, y, d, c, lbl in [(cx - 58, cy - 58, 0, CYAN, "4.0"), (cx - 16, cy - 44, 1.5, AMBER, "A+"), (cx - 40, cy - 24, 3, VIOLET, "★ 4.8")]
+        for x, y, d, c, lbl in [(cx - 58, cy - 58, 0, CYAN, "4.0"), (cx - 16, cy - 44, 1.5, AMBER, "A+"), (cx - 40, cy - 24, 3, VIOLET, "4.8/5")]
     )
     return desk + icons + wins
 
@@ -384,7 +384,7 @@ CARDS = {
     "crisis": dict(tag="HACKATHON · AI · NVIDIA @ SJSU", title="Crisis Signal Agent", lines=["Early warnings from social,", "news and climate signals."], role="Backend ingestion + scoring", accent=GREEN, art=radar, label="Global Crisis Signal Agent: humanitarian early-warning prototype. Richard co-developed backend ingestion and scoring."),
     "threadsafe": dict(tag="SECURITY · ARCHITECTURE", title="ThreadSafe", lines=["End-to-end encrypted", "messaging, three servers."], role="System architecture", accent=VIOLET, art=servers, label="ThreadSafe: end-to-end encrypted messaging. Richard designed the three-server architecture."),
     "rapidrelief": dict(tag="AI · EMERGENCY TRIAGE", title="RapidRelief", lines=["Ranks emergency messages", "by urgency for dispatchers."], role="Data flow + AI pipeline design", accent=AMBER, art=triage, label="RapidRelief: emergency message triage. Richard designed the processing and classification data flow."),
-    "4pointo": dict(tag="ASE CLUB · NEXT.JS · SUPABASE", title="4pointO", lines=["A webOS for SJSU students:", "GPA, planner, prof reviews."], role="Reviews PRs + sprint planning", accent=CYAN, art=webos, label="4pointO: a webOS for SJSU students built by the Applied Software Engineering club."),
+    "4pointo": dict(tag="SJSU APPLIED SOFTWARE ENGINEERING", title="4pointO", lines=["A webOS for SJSU students:", "GPA, planner, prof reviews."], role="Project Manager", accent=CYAN, art=webos, label="4pointO: a webOS for SJSU students, built by the Applied Software Engineering club. Richard is the project manager."),
 }
 
 
@@ -433,7 +433,7 @@ def main() -> None:
         "connect-mobile.svg": footer(600, 220, 40),
     }
     for key in CARDS:
-        files[f"card-{key}.svg"] = project_card(key)
+        files[f"card-{key}-v2.svg"] = project_card(key)
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
         print("wrote", name)

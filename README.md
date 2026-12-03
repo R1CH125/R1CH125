@@ -11,7 +11,7 @@
 
 Hey, I'm **Richard**, a Software Engineering student at **San José State University**. I like owning a project end to end, from the database and APIs all the way up to the thing people actually click on. Most recently I was **tech lead and full-stack developer for InnSight**, the team behind CheckInn.
 
-## ⚡ Featured: CheckInn by InnSight
+## Featured: CheckInn by InnSight
 
 <a href="https://likehome-cyan.vercel.app">
   <picture>
@@ -31,13 +31,13 @@ CheckInn is a hotel search and booking web app that our team of SJSU students to
 
 **[Try the live demo →](https://likehome-cyan.vercel.app)** (the source repo is private, happy to walk through it)
 
-## 🧩 More things I've built
+## More things I've built
 
 <p align="center">
-  <a href="https://github.com/R1CH125/GlobalCrisisSignalAgent"><img src="assets/profile/card-crisis.svg" width="49%" alt="Global Crisis Signal Agent: humanitarian early-warning prototype."></a>
-  <a href="https://github.com/R1CH125/threadsafe-architecture-portfolio"><img src="assets/profile/card-threadsafe.svg" width="49%" alt="ThreadSafe: end-to-end encrypted messaging architecture."></a>
-  <a href="https://github.com/R1CH125/rapidrelief-architecture-portfolio"><img src="assets/profile/card-rapidrelief.svg" width="49%" alt="RapidRelief: emergency message triage."></a>
-  <a href="https://github.com/Applied-Software-Engineering-Club/4pointO"><img src="assets/profile/card-4pointo.svg" width="49%" alt="4pointO: a webOS for SJSU students."></a>
+  <a href="https://github.com/R1CH125/GlobalCrisisSignalAgent"><img src="assets/profile/card-crisis-v2.svg" width="49%" alt="Global Crisis Signal Agent: humanitarian early-warning prototype."></a>
+  <a href="https://github.com/R1CH125/threadsafe-architecture-portfolio"><img src="assets/profile/card-threadsafe-v2.svg" width="49%" alt="ThreadSafe: end-to-end encrypted messaging architecture."></a>
+  <a href="https://github.com/R1CH125/rapidrelief-architecture-portfolio"><img src="assets/profile/card-rapidrelief-v2.svg" width="49%" alt="RapidRelief: emergency message triage."></a>
+  <a href="https://github.com/Applied-Software-Engineering-Club/4pointO"><img src="assets/profile/card-4pointo-v2.svg" width="49%" alt="4pointO: a webOS for SJSU students. Richard is the project manager."></a>
 </p>
 
 <details>
@@ -56,13 +56,13 @@ I designed the three-server architecture, defined how the frontend and backend t
 Classifies incoming messages by urgency so dispatchers see the most important ones first. I designed the message processing and AI classification data flow and planned the frontend/backend integration. [Team source](https://github.com/ayyc808/PriorityMsgAI)<br>
 <sub>Python · FastAPI · React · RoBERTa · scikit-learn</sub>
 
-**[4pointO](https://github.com/Applied-Software-Engineering-Club/4pointO)** · SJSU Applied Software Engineering club<br>
-A webOS-style app that gives SJSU students a GPA calculator, course planner, better professor reviews and a syllabus tracker in one place. I review and merge feature PRs and planned the GPA calculator sprint.<br>
+**[4pointO](https://github.com/Applied-Software-Engineering-Club/4pointO)** · Project Manager, Applied Software Engineering Club (ASE) at SJSU<br>
+A webOS-style app that gives SJSU students a GPA calculator, course planner, better professor reviews and a syllabus tracker in one place. As project manager I plan the sprints and review and merge feature PRs.<br>
 <sub>Next.js · React · Supabase · Tailwind · Vitest</sub>
 
 </details>
 
-## 🛠️ Toolbox
+## Toolbox
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=ts,js,py,react,nextjs,nodejs,tailwind,supabase,postgres,flask,fastapi,docker,vercel,git,figma&perline=15&theme=dark" alt="TypeScript, JavaScript, Python, React, Next.js, Node.js, Tailwind, Supabase, PostgreSQL, Flask, FastAPI, Docker, Vercel, Git, Figma">
