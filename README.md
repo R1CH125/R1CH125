@@ -1,17 +1,45 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/profile/intro-mobile-v2.svg">
-  <img src="assets/profile/intro-v2.svg" width="100%" alt="Richard Pham. Project Manager and full-stack engineer, Software Engineering at San José State University.">
+  <source media="(max-width: 600px)" srcset="assets/profile/intro-mobile-v3.svg">
+  <img src="assets/profile/intro-v3.svg" width="100%" alt="Richard Pham. Project Manager of 4pointO and full-stack engineer, Software Engineering at San José State University.">
 </picture>
 
 <p align="center">
+  <a href="https://4point-o.vercel.app"><img src="assets/profile/btn-4pointo.svg" height="44" alt="Try 4pointO"></a>
   <a href="https://likehome-cyan.vercel.app"><img src="assets/profile/btn-live.svg" height="44" alt="CheckInn live demo"></a>
   <a href="https://www.linkedin.com/in/richard-pham-07a52130a"><img src="assets/profile/btn-linkedin.svg" height="44" alt="LinkedIn"></a>
   <picture><img src="assets/profile/btn-sjsu.svg" height="44" alt="San José State University, Software Engineering"></picture>
 </p>
 
-I'm **Richard**, a Software Engineering student at **San José State University**. I like owning a project end to end, from the database and APIs all the way up to the thing people actually click on. Right now I'm the **project manager for 4pointO** at SJSU's Applied Software Engineering Club (ASE), leading a 7-developer team, and most recently I was **tech lead and full-stack developer for InnSight**, the team behind CheckInn.
+I'm **Richard**, a Software Engineering student at **San José State University**. I like owning a product end to end, from the database and APIs all the way up to the screen people actually tap. Right now I'm the **project manager of 4pointO** at SJSU's Applied Software Engineering Club (ASE), working with a team of 7 developers toward our public launch. Before that I was **tech lead and full-stack developer for InnSight**, the team behind CheckInn.
 
-## Featured: CheckInn by InnSight
+## Flagship: 4pointO
+
+<a href="https://4point-o.vercel.app">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/profile/4pointo-mobile.svg">
+    <img src="assets/profile/4pointo.svg" width="100%" alt="4pointO: a webOS for SJSU students, launching soon, built by a team of 7 developers in SJSU's Applied Software Engineering Club. Richard is the project manager.">
+  </picture>
+</a>
+
+**4pointO is a webOS for SJSU students.** Grades, classes, professor reviews and syllabi live as widgets and apps on one desktop that runs in the browser and installs on a phone. It's built by a team of 7 student developers in SJSU's Applied Software Engineering Club.
+
+**What we've shipped so far**
+
+- **The desktop:** the OS shell, movable widgets, real app windows, a day and night wallpaper, a lock screen and a phone layout with sheets and a tab bar
+- **Installable app:** manifest, service worker, offline notice, home-screen shortcuts and a due-today badge on the icon
+- **Canvas import:** assignments from the Canvas calendar, and grades from a Canvas screenshot read in the browser with OCR, or from a transcript PDF
+- **Syllabus drop:** drag a syllabus PDF onto the desktop to get its grading breakdown and every due date, plus the score each final needs
+- **Morning reminders:** a daily push of what's due, backed by owner-only row-level security in Postgres
+- **First-run tour** and setup that walks a new student through classes, grades and reminders
+- **CI:** lint, types, unit tests and Playwright browser tests on a laptop and a phone screen for every pull request
+
+**My role:** as project manager I plan the sprints, break features into issues, and review and merge the team's pull requests. I also write code alongside everyone else, mostly on the desktop shell, the installable app and the Canvas and reminder features.
+
+**Stack:** Next.js 16 · React 19 · TypeScript · Supabase · PostgreSQL · Tailwind 4 · Vitest · Playwright · Vercel
+
+**[Try 4pointO →](https://4point-o.vercel.app)** · **[Source →](https://github.com/Applied-Software-Engineering-Club/4pointO)**
+
+## Also shipped: CheckInn by InnSight
 
 <a href="https://likehome-cyan.vercel.app">
   <picture>
@@ -34,10 +62,9 @@ CheckInn is a hotel search and booking web app that our team of SJSU students to
 ## More things I've built
 
 <p align="center">
-  <a href="https://github.com/R1CH125/GlobalCrisisSignalAgent"><img src="assets/profile/card-crisis-v2.svg" width="49%" alt="Global Crisis Signal Agent: humanitarian early-warning prototype."></a>
-  <a href="https://github.com/R1CH125/threadsafe-architecture-portfolio"><img src="assets/profile/card-threadsafe-v2.svg" width="49%" alt="ThreadSafe: end-to-end encrypted messaging architecture."></a>
-  <a href="https://github.com/R1CH125/rapidrelief-architecture-portfolio"><img src="assets/profile/card-rapidrelief-v2.svg" width="49%" alt="RapidRelief: emergency message triage."></a>
-  <a href="https://github.com/Applied-Software-Engineering-Club/4pointO"><img src="assets/profile/card-4pointo-v2.svg" width="49%" alt="4pointO: a webOS for SJSU students. Richard is the project manager."></a>
+  <a href="https://github.com/R1CH125/GlobalCrisisSignalAgent"><img src="assets/profile/card-crisis-v3.svg" width="32%" alt="Global Crisis Signal Agent: humanitarian early-warning prototype."></a>
+  <a href="https://github.com/R1CH125/threadsafe-architecture-portfolio"><img src="assets/profile/card-threadsafe-v3.svg" width="32%" alt="ThreadSafe: end-to-end encrypted messaging architecture."></a>
+  <a href="https://github.com/R1CH125/rapidrelief-architecture-portfolio"><img src="assets/profile/card-rapidrelief-v3.svg" width="32%" alt="RapidRelief: emergency message triage."></a>
 </p>
 
 <details>
@@ -56,17 +83,13 @@ I designed the three-server architecture, defined how the frontend and backend t
 Classifies incoming messages by urgency so dispatchers see the most important ones first. I designed the message processing and AI classification data flow and planned the frontend/backend integration. [Team source](https://github.com/ayyc808/PriorityMsgAI)<br>
 <sub>Python · FastAPI · React · RoBERTa · scikit-learn</sub>
 
-**[4pointO](https://github.com/Applied-Software-Engineering-Club/4pointO)** · Project Manager, Applied Software Engineering Club (ASE) at SJSU<br>
-A webOS-style app that gives SJSU students a GPA calculator, course planner, better professor reviews and a syllabus tracker in one place. As project manager I plan the sprints and review and merge feature PRs.<br>
-<sub>Next.js · React · Supabase · Tailwind · Vitest</sub>
-
 </details>
 
 ## Toolbox
 
 <p align="center">
   <picture>
-    <img src="https://skillicons.dev/icons?i=ts,js,py,react,nextjs,nodejs,tailwind,supabase,postgres,flask,fastapi,docker,vercel,git,figma&perline=15&theme=dark" alt="TypeScript, JavaScript, Python, React, Next.js, Node.js, Tailwind, Supabase, PostgreSQL, Flask, FastAPI, Docker, Vercel, Git, Figma">
+    <img src="https://skillicons.dev/icons?i=ts,js,py,react,nextjs,nodejs,tailwind,supabase,postgres,flask,fastapi,docker,vercel,githubactions,vitest,git,figma&perline=17&theme=dark" alt="TypeScript, JavaScript, Python, React, Next.js, Node.js, Tailwind, Supabase, PostgreSQL, Flask, FastAPI, Docker, Vercel, GitHub Actions, Vitest, Git, Figma">
   </picture>
 </p>
 

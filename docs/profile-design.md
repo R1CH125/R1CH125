@@ -8,11 +8,20 @@ light and dark themes.
 
 - `README.md` has the profile text and links.
 - `assets/profile/` holds the animated SVGs:
-  - `intro-v2.svg` / `intro-mobile-v2.svg`: name, rotating role lines and the orbit graphic
-  - `checkinn.svg` / `checkinn-mobile.svg`: the featured CheckInn panel
-  - `card-*.svg`: one card per project in the grid
+  - `intro-v3.svg` / `intro-mobile-v3.svg`: name, rotating role lines and the orbit graphic
+  - `4pointo.svg` / `4pointo-mobile.svg`: the flagship 4pointO panel, with the real app
+    screenshots, a moving cursor, a reminder toast, rolling stats and a feature marquee
+  - `checkinn.svg` / `checkinn-mobile.svg`: the CheckInn panel
+  - `card-*-v3.svg`: one card per project, three across
   - `connect.svg` / `connect-mobile.svg`: LinkedIn footer
+- `assets/source/` holds the 4pointO screenshots and icon (copied from the 4pointO repo's
+  `public/` folder). The script embeds them into the flagship SVGs as data URIs, because
+  an SVG shown through `<img>` cannot load other files.
 - `scripts/build_profile_assets.py` generates all of them.
+
+When the stats change (team size), edit `STATS` in the script and
+rerun it. When the art changes, bump the file name (`-v3` to `-v4`) so GitHub's image
+cache picks it up.
 
 ## Regenerating
 

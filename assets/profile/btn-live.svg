@@ -29,7 +29,7 @@
   <g clip-path="url(#pill)">
     <rect width="212" height="44" fill="#0d1322"/>
     <rect width="212" height="44" fill="#34d399" fill-opacity=".1"/>
-    <rect class="sheen" style="--w:252px; animation-delay:0s" x="0" y="0" width="80" height="44" fill="url(#sh)" transform="skewX(-20)"/>
+    <rect class="sheen" style="--w:252px; animation-delay:0.4s" x="0" y="0" width="80" height="44" fill="url(#sh)" transform="skewX(-20)"/>
   </g>
   <rect x=".75" y=".75" width="210.5" height="42.5" rx="21" fill="none" stroke="#34d399" stroke-opacity=".55" stroke-width="1.5"/>
   <circle cx="24" cy="22" r="5" fill="#34d399"/><circle class="ping" cx="24" cy="22" r="5" fill="#34d399"/>

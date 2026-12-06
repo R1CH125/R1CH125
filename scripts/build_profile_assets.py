@@ -9,10 +9,13 @@ no remote images. Animation uses CSS keyframes and SMIL, which GitHub renders
 inside <img>. Each file also honors prefers-reduced-motion.
 """
 
+import base64
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-OUT = Path(__file__).resolve().parent.parent / "assets" / "profile"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "assets" / "profile"
+SRC = ROOT / "assets" / "source"
 
 BG = "#070b14"
 PANEL = "#0d1322"
@@ -100,9 +103,9 @@ def svg(w: int, h: int, label: str, body: str, extra_style: str = "") -> str:
 # ---------------------------------------------------------------- hero
 
 ROLES = [
-    ("Project Manager &amp; Full-Stack Engineer", CYAN),
-    ("Shipping CheckInn: live hotel booking", AMBER),
-    ("Backend · Systems · AI workflows", VIOLET),
+    ("Project Manager · 4pointO", CYAN),
+    ("Launching 4pointO for SJSU students", AMBER),
+    ("Full-stack · Backend · AI workflows", VIOLET),
 ]
 
 ROLE_STYLE = """
@@ -165,7 +168,7 @@ def typed(x: int, y: int, text: str, size: int, chars: int, anchor_mid: bool = F
 def hero_desktop() -> str:
     w, h = 960, 380
     chips, cx = [], 48
-    for i, (label, col) in enumerate([("Software Engineering @ SJSU", CYAN), ("Project Manager · 4pointO", AMBER), ("Full-Stack · Backend · AI", VIOLET)]):
+    for i, (label, col) in enumerate([("Software Engineering @ SJSU", CYAN), ("PM · 4pointO", AMBER), ("Tech Lead · CheckInn", VIOLET)]):
         s, cw = chip(cx, 262, label, col, 14, 0.3 + i * 0.15)
         chips.append(s)
         cx += cw + 10
@@ -175,8 +178,8 @@ def hero_desktop() -> str:
   {roles(48, 214, 25)}
   {''.join(chips)}
   <g class="rise" style="animation-delay:.9s">
-    <circle cx="56" cy="333" r="5" fill="{GREEN}"/><circle class="ping" cx="56" cy="333" r="5" fill="{GREEN}"/>
-    <text x="72" y="338" class="mono" font-size="14" fill="{MUTED}">now: CheckInn is live at <tspan fill="{TEXT}">likehome-cyan.vercel.app</tspan></text>
+    <circle cx="56" cy="333" r="5" fill="{AMBER}"/><circle class="ping" cx="56" cy="333" r="5" fill="{AMBER}"/>
+    <text x="72" y="338" class="mono" font-size="14" fill="{MUTED}">now: leading 4pointO to its public launch at <tspan fill="{TEXT}">4point-o.vercel.app</tspan></text>
   </g>
   {orbit(770, 190)}"""
     return svg(w, h, "Richard Pham. Project manager and full-stack engineer, Software Engineering at San José State University.", body, ROLE_STYLE)
@@ -192,8 +195,8 @@ def hero_mobile() -> str:
   {chip(154, 500, "Software Engineering @ SJSU", CYAN, 17, .3)[0]}
   {chip(170, 548, "Project Manager · 4pointO", AMBER, 17, .45)[0]}
   <g class="rise" style="animation-delay:.9s">
-    <circle cx="226" cy="612" r="5" fill="{GREEN}"/><circle class="ping" cx="226" cy="612" r="5" fill="{GREEN}"/>
-    <text x="242" y="617" class="mono" font-size="15" fill="{MUTED}">CheckInn is <tspan fill="{TEXT}">live</tspan></text>
+    <circle cx="196" cy="612" r="5" fill="{AMBER}"/><circle class="ping" cx="196" cy="612" r="5" fill="{AMBER}"/>
+    <text x="212" y="617" class="mono" font-size="15" fill="{MUTED}">4pointO <tspan fill="{TEXT}">launching soon</tspan></text>
   </g>"""
     return svg(w, h, "Richard Pham. Project manager and full-stack engineer, Software Engineering at San José State University.", body, ROLE_STYLE)
 
@@ -279,7 +282,7 @@ def featured_desktop() -> str:
   <g>
     <circle cx="56" cy="52" r="5" fill="{GREEN}"/><circle class="ping" cx="56" cy="52" r="5" fill="{GREEN}"/>
     <text x="70" y="57" class="mono" font-size="13" font-weight="700" letter-spacing="1.5" fill="{GREEN}">LIVE</text>
-    <text x="122" y="57" class="mono" font-size="13" letter-spacing="1.5" fill="{MUTED}">FEATURED · TECH LEAD &amp; FULL-STACK</text>
+    <text x="122" y="57" class="mono" font-size="13" letter-spacing="1.5" fill="{MUTED}">SHIPPED · TECH LEAD &amp; FULL-STACK</text>
   </g>
   <text x="46" y="118" class="sans" font-size="54" font-weight="800" letter-spacing="-1.2" fill="url(#brand)">CheckInn</text>
   <text x="312" y="118" class="sans" font-size="20" font-weight="600" fill="{MUTED}">by team InnSight</text>
@@ -306,6 +309,191 @@ def featured_mobile() -> str:
   {flow_row(70, 530, 640, 15)}
   <text x="300" y="730" text-anchor="middle" class="mono" font-size="15" fill="{MUTED}">Next.js · Supabase · Stripe · LiteAPI</text>"""
     return svg(w, h, "CheckInn by team InnSight: a live hotel search and booking app. Richard was tech lead and full-stack developer.", body, FEATURE_STYLE)
+
+
+# ---------------------------------------------------------------- flagship 4pointO
+
+SHOT_W, SHOT_H = 1280, 800      # assets/source/4pointo-desktop.jpg
+PHONE_W, PHONE_H = 824, 1830    # assets/source/4pointo-phone.jpg
+
+# Points on the desktop screenshot the cursor visits (screenshot pixels).
+CLICKS = [(639, 27), (957, 645), (548, 748)]   # Academic tab, Start focus, Grades in the dock
+
+FEATURES = [
+    ("Installable app", CYAN), ("Canvas import", AMBER), ("Syllabus drop", VIOLET),
+    ("Morning push reminders", GREEN), ("Movable widgets", PINK), ("Row-level security", CYAN),
+    ("Offline-aware", AMBER), ("Playwright e2e in CI", VIOLET), ("Day and night desktop", GREEN),
+    ("First-run tour", PINK),
+]
+
+STATS = [
+    ("7", ["developers", "building it together"]),
+]
+
+
+def data_uri(name: str, mime: str) -> str:
+    return f"data:{mime};base64," + base64.b64encode((SRC / name).read_bytes()).decode()
+
+
+def flag_style(points: list[tuple[float, float]]) -> str:
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = points
+    tr = lambda x, y: f"transform: translate({x:.0f}px, {y:.0f}px);"
+    return f"""
+  @keyframes roll {{ from {{ transform: translateY(0); }} }}
+  .roll {{ animation: roll 2s cubic-bezier(.2,.8,.2,1) both; }}
+  @keyframes marquee {{ to {{ transform: translateX(var(--mw)); }} }}
+  .marquee {{ animation: marquee 30s linear infinite; }}
+  @keyframes bob {{ 0%,100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-8px); }} }}
+  .bob {{ animation: bob 5s ease-in-out infinite; }}
+  @keyframes toast {{ 0%, 30% {{ opacity: 0; transform: translateX(40px); }} 35%, 60% {{ opacity: 1; transform: translateX(0); }} 65%, 100% {{ opacity: 0; transform: translateX(40px); }} }}
+  .toast {{ opacity: 0; animation: toast 10s ease-in-out infinite; }}
+  @keyframes ripple {{ 0% {{ opacity: .9; transform: scale(.3); }} 8% {{ opacity: 0; transform: scale(1.8); }} 100% {{ opacity: 0; transform: scale(1.8); }} }}
+  .ripple {{ transform-box: fill-box; transform-origin: center; opacity: 0; animation: ripple 10s ease-out infinite; }}
+  @keyframes cursor {{ 0%, 100% {{ {tr(x0, y0)} }} 10%, 22% {{ {tr(x1, y1)} }} 32%, 46% {{ {tr(x2, y2)} }} 56%, 70% {{ {tr(x3, y3)} }} 85% {{ {tr(x0, y0)} }} }}
+  .cursor {{ {tr(x0, y0)} animation: cursor 10s ease-in-out infinite; }}
+  @media (prefers-reduced-motion: reduce) {{ .ripple, .cursor {{ opacity: 0 !important; }} }}
+"""
+
+
+def browser_shot(x: int, y: int, w: int, url: str) -> tuple[str, callable]:
+    bar = 28
+    s = w / SHOT_W
+    sh = SHOT_H * s
+    top = y + bar
+    to_panel = lambda sx, sy: (x + sx * s, top + sy * s)
+    out = f"""<g>
+    <rect x="{x - 6}" y="{y - 6}" width="{w + 12}" height="{bar + sh + 12:.0f}" rx="18" fill="{CYAN}" opacity=".08" filter="url(#glow)"/>
+    <rect x="{x}" y="{y}" width="{w}" height="{bar + sh:.0f}" rx="12" fill="#0a1020" stroke="{LINE}"/>
+    <circle cx="{x + 16}" cy="{y + 14}" r="4.5" fill="#f87171"/><circle cx="{x + 30}" cy="{y + 14}" r="4.5" fill="{AMBER}"/><circle cx="{x + 44}" cy="{y + 14}" r="4.5" fill="{GREEN}"/>
+    <rect x="{x + 62}" y="{y + 6}" width="{w - 78}" height="16" rx="8" fill="{PANEL}"/>
+    <text x="{x + 74}" y="{y + 18}" class="mono" font-size="10.5" fill="{MUTED}">{url}</text>
+    <clipPath id="shotclip"><rect x="{x}" y="{top - 14}" width="{w}" height="{sh + 14:.1f}" rx="12"/></clipPath>
+    <image href="{data_uri('4pointo-desktop.jpg', 'image/jpeg')}" x="{x}" y="{top}" width="{w}" height="{sh:.1f}" clip-path="url(#shotclip)" preserveAspectRatio="xMidYMid slice"/>
+  </g>"""
+    return out, to_panel
+
+
+def phone_shot(x: int, y: int, w: int, h: int) -> str:
+    pad = 6
+    iw, ih = w - 2 * pad, h - 2 * pad
+    ph = PHONE_H * iw / PHONE_W
+    return f"""<g class="bob" style="animation-delay:.6s">
+    <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="#05070d" stroke="{LINE}" stroke-width="1.5"/>
+    <clipPath id="phoneclip"><rect x="{x + pad}" y="{y + pad}" width="{iw}" height="{ih}" rx="17"/></clipPath>
+    <image href="{data_uri('4pointo-phone.jpg', 'image/jpeg')}" x="{x + pad}" y="{y + pad}" width="{iw}" height="{ph:.1f}" clip-path="url(#phoneclip)" preserveAspectRatio="xMidYMin slice"/>
+    <rect x="{x + w / 2 - 18:.0f}" y="{y + 11}" width="36" height="9" rx="4.5" fill="#05070d"/>
+  </g>"""
+
+
+def toast(x: int, y: int, w: int) -> str:
+    return f"""<g class="toast">
+    <rect x="{x}" y="{y}" width="{w}" height="52" rx="14" fill="{PANEL}" fill-opacity=".96" stroke="{AMBER}" stroke-opacity=".55"/>
+    <path d="M{x + 22} {y + 32} h14 l-2 -3 v-6 a5 5 0 0 0 -10 0 v6 z M{x + 26} {y + 34} a3 3 0 0 0 6 0" fill="{AMBER}"/>
+    <text x="{x + 48}" y="{y + 23}" class="sans" font-size="12.5" font-weight="700" fill="{TEXT}">Morning reminder</text>
+    <text x="{x + 48}" y="{y + 40}" class="sans" font-size="11.5" fill="{MUTED}">3 assignments due today · 8:00 AM</text>
+  </g>"""
+
+
+def cursor_layer(points: list[tuple[float, float]]) -> str:
+    ripples = "".join(
+        f'<circle class="ripple" style="animation-delay:{d}s" cx="{px:.0f}" cy="{py:.0f}" r="16" fill="none" stroke="#fff" stroke-width="2.5"/>'
+        for (px, py), d in zip(points[1:], [1.2, 3.5, 5.9])
+    )
+    arrow = '<path d="M0 0 L0 19 L5 14.5 L8.5 22 L12 20.5 L8.5 13 L15 13 Z" fill="#fff" stroke="#05070d" stroke-width="1.4" stroke-linejoin="round"/>'
+    return f'{ripples}<g class="cursor">{arrow}</g>'
+
+
+def stat(x: int, y: int, value: str, label: list[str], size: int, idx: int, label_size: int = 13) -> str:
+    dw, lh = size * 0.62, size * 1.2
+    cols = []
+    for i, ch in enumerate(value):
+        d = int(ch)
+        digits = "".join(f'<text x="{x + i * dw:.1f}" y="{y + k * lh:.1f}" class="sans" font-size="{size}" font-weight="800" fill="url(#brand)" style="font-variant-numeric: tabular-nums">{k}</text>' for k in range(10))
+        cols.append(f'<g class="roll" style="transform: translateY(-{d * lh:.1f}px); animation-delay:{.3 + idx * .25 + i * .15:.2f}s">{digits}</g>')
+    labels = "".join(f'<text x="{x}" y="{y + 26 + j * 18}" class="sans" font-size="{label_size}" fill="{MUTED}">{t(l)}</text>' for j, l in enumerate(label))
+    return f"""<clipPath id="stat{idx}"><rect x="{x - 4}" y="{y - size * .95:.1f}" width="{len(value) * dw + 8:.1f}" height="{size * 1.15:.1f}"/></clipPath>
+    <g clip-path="url(#stat{idx})">{''.join(cols)}</g>{labels}"""
+
+
+def ci_row(x: int, y: int, size: int = 13) -> str:
+    out = [f'<text x="{x}" y="{y}" class="mono" font-size="{size}" fill="{MUTED}">CI on every PR</text>']
+    cx = x + int(size * 0.62 * 14) + 14
+    for i, label in enumerate(["lint", "types", "unit", "e2e"]):
+        w = int(len(label) * size * 0.62) + 38
+        out.append(
+            f'<g class="rise" style="animation-delay:{1.4 + i * .3:.1f}s"><rect x="{cx}" y="{y - size - 5}" width="{w}" height="{size + 12}" rx="{(size + 12) // 2}" fill="{GREEN}" fill-opacity=".1" stroke="{GREEN}" stroke-opacity=".45"/>'
+            f'<path d="M{cx + 10} {y - size / 2 + 1:.0f} l4 4 l7 -8" fill="none" stroke="{GREEN}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<text x="{cx + 28}" y="{y}" class="mono" font-size="{size}" fill="{GREEN}">{label}</text></g>'
+        )
+        cx += w + 8
+    return "".join(out)
+
+
+def marquee(x: int, y: int, w: int, size: int = 13) -> str:
+    chips, cx = [], 0
+    for label, col in FEATURES:
+        cw = int(len(label) * size * 0.58) + 26
+        chips.append(
+            f'<rect x="{cx}" y="0" width="{cw}" height="{size + 16}" rx="{(size + 16) // 2}" fill="{col}" fill-opacity=".1" stroke="{col}" stroke-opacity=".45"/>'
+            f'<text x="{cx + cw / 2:.0f}" y="{size + 3}" text-anchor="middle" class="sans" font-size="{size}" font-weight="600" fill="{col}">{t(label)}</text>'
+        )
+        cx += cw + 10
+    row = "".join(chips)
+    return f"""<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="mq" maskUnits="userSpaceOnUse" x="{x}" y="{y - 4}" width="{w}" height="{size + 24}"><rect x="{x}" y="{y - 4}" width="{w}" height="{size + 24}" fill="url(#fade)"/></mask>
+    <g mask="url(#mq)"><g transform="translate({x} {y})"><g class="marquee" style="--mw:-{cx}px">{row}<g transform="translate({cx} 0)">{row}</g></g></g></g>"""
+
+
+def flagship_desktop() -> str:
+    w, h = 960, 560
+    shot, to_panel = browser_shot(478, 40, 440, "4point-o.vercel.app")
+    pts = [(560, 430)] + [to_panel(*p) for p in CLICKS]
+    stats = "".join(stat(48 + i * 170, 304, v, l, 46, i) for i, (v, l) in enumerate(STATS))
+    body = f"""{backdrop(w, h, [(120, 80, 170, CYAN, 'b1'), (860, 500, 190, VIOLET, 'b2'), (460, 300, 130, AMBER, 'b3')])}
+  <g>
+    <circle cx="56" cy="50" r="5" fill="{AMBER}"/><circle class="ping" cx="56" cy="50" r="5" fill="{AMBER}"/>
+    <text x="70" y="55" class="mono" font-size="13" font-weight="700" letter-spacing="1.5" fill="{AMBER}">LAUNCHING SOON</text>
+    <text x="210" y="55" class="mono" font-size="13" letter-spacing="1.5" fill="{MUTED}">· FLAGSHIP</text>
+  </g>
+  <image href="{data_uri('4pointo-icon.png', 'image/png')}" x="44" y="76" width="56" height="56"/>
+  <text x="110" y="124" class="sans" font-size="58" font-weight="800" letter-spacing="-1.4" fill="url(#brand)">4pointO</text>
+  <text x="48" y="160" class="sans" font-size="15" font-weight="600" fill="{CYAN}">Project Manager · SJSU Applied Software Engineering</text>
+  <text x="48" y="200" class="sans" font-size="17" fill="{TEXT}">A webOS for SJSU students: grades, classes,</text>
+  <text x="48" y="224" class="sans" font-size="17" fill="{TEXT}">professor reviews and syllabi on one desktop.</text>
+  {stats}
+  {ci_row(48, 412)}
+  {shot}
+  {toast(640, 84, 256)}
+  {phone_shot(826, 186, 118, 240)}
+  {cursor_layer(pts)}
+  {marquee(24, 462, w - 48)}
+  <text x="{w // 2}" y="532" text-anchor="middle" class="mono" font-size="13" fill="{MUTED}">Next.js 16 · React 19 · TypeScript · Supabase · Postgres RLS · Tailwind 4 · Vitest · Playwright</text>"""
+    return svg(w, h, "4pointO: a webOS for SJSU students, launching soon, built by a team of 7 developers in SJSU's Applied Software Engineering Club. Richard is the project manager.", body, flag_style(pts))
+
+
+def flagship_mobile() -> str:
+    w, h = 600, 1000
+    shot, to_panel = browser_shot(30, 250, 540, "4point-o.vercel.app")
+    pts = [(300, 700)] + [to_panel(*p) for p in CLICKS]
+    stats = "".join(stat(40 + i * 230, 790, v, l, 50, i, 15) for i, (v, l) in enumerate(STATS))
+    body = f"""{backdrop(w, h, [(80, 80, 160, CYAN, 'b1'), (540, 900, 180, VIOLET, 'b2'), (300, 520, 130, AMBER, 'b3')])}
+  <circle cx="40" cy="44" r="5" fill="{AMBER}"/><circle class="ping" cx="40" cy="44" r="5" fill="{AMBER}"/>
+  <text x="54" y="49" class="mono" font-size="14" font-weight="700" letter-spacing="1.5" fill="{AMBER}">LAUNCHING SOON</text>
+  <text x="206" y="49" class="mono" font-size="14" letter-spacing="1.5" fill="{MUTED}">· FLAGSHIP</text>
+  <image href="{data_uri('4pointo-icon.png', 'image/png')}" x="32" y="74" width="58" height="58"/>
+  <text x="102" y="123" class="sans" font-size="58" font-weight="800" letter-spacing="-1.4" fill="url(#brand)">4pointO</text>
+  <text x="34" y="164" class="sans" font-size="17" font-weight="600" fill="{CYAN}">Project Manager · SJSU Applied Software Engineering</text>
+  <text x="34" y="204" class="sans" font-size="20" fill="{TEXT}">A webOS for SJSU students: grades, classes,</text>
+  <text x="34" y="232" class="sans" font-size="20" fill="{TEXT}">professor reviews and syllabi on one desktop.</text>
+  {shot}
+  {toast(300, 300, 256)}
+  {phone_shot(448, 470, 128, 250)}
+  {cursor_layer(pts)}
+  {stats}
+  {ci_row(40, 900, 15)}
+  {marquee(20, 940, w - 40, 14)}"""
+    return svg(w, h, "4pointO: a webOS for SJSU students, launching soon, built by a team of 7 developers in SJSU's Applied Software Engineering Club. Richard is the project manager.", body, flag_style(pts))
+
 
 
 # ---------------------------------------------------------------- project cards
@@ -381,7 +569,7 @@ def webos(cx: int, cy: int) -> str:
 
 
 CARDS = {
-    "crisis": dict(tag="HACKATHON · AI · NVIDIA @ SJSU", title="Crisis Signal Agent", lines=["Early warnings from social,", "news and climate signals."], role="Backend ingestion + scoring", accent=GREEN, art=radar, label="Global Crisis Signal Agent: humanitarian early-warning prototype. Richard co-developed backend ingestion and scoring."),
+    "crisis": dict(tag="HACKATHON · AI · NVIDIA @ SJSU", title="Crisis Signal Agent", short="Crisis Signal", lines=["Early warnings from social,", "news and climate signals."], role="Backend ingestion + scoring", accent=GREEN, art=radar, label="Global Crisis Signal Agent: humanitarian early-warning prototype. Richard co-developed backend ingestion and scoring."),
     "threadsafe": dict(tag="SECURITY · ARCHITECTURE", title="ThreadSafe", lines=["End-to-end encrypted", "messaging, three servers."], role="System architecture", accent=VIOLET, art=servers, label="ThreadSafe: end-to-end encrypted messaging. Richard designed the three-server architecture."),
     "rapidrelief": dict(tag="AI · EMERGENCY TRIAGE", title="RapidRelief", lines=["Ranks emergency messages", "by urgency for dispatchers."], role="Data flow + AI pipeline design", accent=AMBER, art=triage, label="RapidRelief: emergency message triage. Richard designed the processing and classification data flow."),
     "4pointo": dict(tag="SJSU APPLIED SOFTWARE ENGINEERING", title="4pointO", lines=["A webOS for SJSU students:", "GPA, planner, prof reviews."], role="Project Manager", accent=CYAN, art=webos, label="4pointO: a webOS for SJSU students, built by the Applied Software Engineering club. Richard is the project manager."),
@@ -401,6 +589,29 @@ def project_card(key: str) -> str:
   <text x="28" y="236" class="mono" font-size="11" fill="{MUTED}">open project →</text>
   {c['art'](392, 124)}"""
     return svg(w, h, c["label"], body, CARD_STYLE)
+
+
+COMPACT_STYLE = CARD_STYLE + """
+  @keyframes nudge { 0%,100% { transform: translate(0,0); } 50% { transform: translate(4px,-4px); } }
+  .go { animation: nudge 1.6s ease-in-out infinite; }
+"""
+
+
+def project_card_compact(key: str) -> str:
+    """Taller, narrower card so three fit across the README."""
+    c = CARDS[key]
+    w, h = 310, 340
+    title = c.get("short", c["title"])
+    lines = "".join(f'<text x="24" y="{262 + i * 22}" class="sans" font-size="15" fill="{TEXT}">{t(s)}</text>' for i, s in enumerate(c["lines"]))
+    body = f"""{backdrop(w, h, [(40, 330, 100, c['accent'], 'b1'), (290, 20, 100, VIOLET, 'b2')])}
+  {c['art'](155, 104)}
+  <g class="go"><text x="{w - 26}" y="38" text-anchor="end" class="sans" font-size="20" font-weight="700" fill="{c['accent']}">↗</text></g>
+  <text x="24" y="200" class="mono" font-size="10.5" letter-spacing="1.1" fill="{c['accent']}">{t(c['tag'])}</text>
+  <text x="24" y="234" class="sans" font-size="24" font-weight="800" letter-spacing="-.5" fill="{TEXT}">{t(title)}</text>
+  {lines}
+  <rect x="24" y="298" width="{int(len(c['role']) * 7.1) + 24}" height="26" rx="13" fill="{c['accent']}" fill-opacity=".12" stroke="{c['accent']}" stroke-opacity=".5"/>
+  <text x="36" y="315.5" class="sans" font-size="12.5" font-weight="600" fill="{c['accent']}">{t(c['role'])}</text>"""
+    return svg(w, h, c["label"], body, COMPACT_STYLE)
 
 
 # ---------------------------------------------------------------- footer
@@ -458,18 +669,21 @@ def button(label: str, color: str, icon: str, w: int, delay: float = 0) -> str:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     files = {
-        "intro-v2.svg": hero_desktop(),
-        "intro-mobile-v2.svg": hero_mobile(),
+        "intro-v3.svg": hero_desktop(),
+        "intro-mobile-v3.svg": hero_mobile(),
+        "4pointo.svg": flagship_desktop(),
+        "4pointo-mobile.svg": flagship_mobile(),
         "checkinn.svg": featured_desktop(),
         "checkinn-mobile.svg": featured_mobile(),
         "connect.svg": footer(960, 200, 44),
         "connect-mobile.svg": footer(600, 220, 40),
     }
-    files["btn-live.svg"] = button("CheckInn live demo", GREEN, "live", 212, 0)
+    files["btn-4pointo.svg"] = button("Try 4pointO", CYAN, "live", 152, 0)
+    files["btn-live.svg"] = button("CheckInn live demo", GREEN, "live", 212, .4)
     files["btn-linkedin.svg"] = button("LinkedIn", CYAN, "in", 134, .8)
     files["btn-sjsu.svg"] = button("SJSU Software Engineering", AMBER, "cap", 264, 1.6)
-    for key in CARDS:
-        files[f"card-{key}-v2.svg"] = project_card(key)
+    for key in ("crisis", "threadsafe", "rapidrelief"):
+        files[f"card-{key}-v3.svg"] = project_card_compact(key)
     for name, content in files.items():
         (OUT / name).write_text(content, encoding="utf-8")
         print("wrote", name)
